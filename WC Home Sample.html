@@ -267,7 +267,7 @@
     font-size:13.5px;font-weight:600;color:#bfe6ff;display:none}
   .sheet .remove.show{display:inline-block}
 
-  /* ---------- admin (wcg sample) ---------- */
+  /* ---------- admin (wcg: pages edit + cloud save) ---------- */
   .admin-back{position:fixed;inset:0;z-index:60;background:rgba(0,3,12,.82);backdrop-filter:blur(6px);
     display:none;padding:clamp(10px,2.5vw,28px);
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -333,6 +333,55 @@
   .admin .dl{margin-top:20px;padding:13px 22px;border-radius:999px;border:1.5px solid var(--cyan);
     font-weight:600;font-size:14.5px;box-shadow:0 0 16px rgba(10,108,255,.45)}
   .admin .dl:hover{background:rgba(10,108,255,.25)}
+  .admin-nav{overflow:auto}
+  .admin .save-cloud{padding:13px 24px;border-radius:999px;border:1.5px solid var(--gold);
+    font-weight:700;font-size:15px;color:#ffe9bb;background:rgba(120,86,18,.35);
+    box-shadow:0 0 20px rgba(201,163,92,.45),inset 0 0 14px rgba(201,163,92,.25);transition:.22s}
+  .admin .save-cloud:hover{background:rgba(150,108,24,.5)}
+  .admin .save-cloud:disabled{opacity:.55;cursor:wait}
+  .admin-statusbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:11px 26px;border-bottom:1px solid rgba(110,180,255,.2);
+    font-size:13.5px;line-height:1.55;color:#c9def8;background:rgba(3,16,42,.45)}
+  .admin-statusbar .ok{color:#9fe8c0}
+  .admin-statusbar .warn{color:#ffd98a}
+  .admin-statusbar .lock-btn{margin-left:auto;padding:8px 16px;border-radius:999px;
+    border:1px solid rgba(110,200,255,.55);font-size:13px;font-weight:600;color:#bfe6ff}
+  .admin-statusbar .lock-btn:hover{background:rgba(10,80,200,.3)}
+  .admin-section.wide{max-width:760px}
+  .page-edit{border:1px solid rgba(110,180,255,.3);border-radius:16px;padding:20px 20px 6px;
+    margin-bottom:20px;background:rgba(4,20,52,.42)}
+  .page-edit legend{padding:0 10px;font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;color:#fff}
+  .field textarea.page-body{min-height:158px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.field-row{grid-template-columns:1fr}}
+  /* owner login lock */
+  .lock-back{position:fixed;inset:0;z-index:70;background:rgba(0,3,12,.86);backdrop-filter:blur(6px);
+    display:none;place-items:center;padding:18px;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .lock-back.open{display:grid}
+  .lock{width:min(460px,100%);max-height:92svh;overflow:auto;padding:32px 30px 26px;position:relative;
+    animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+  .lock .kicker{font-size:11px;font-weight:700;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase}
+  .lock h2{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600;margin:8px 0 4px}
+  .lock .gold-line{width:120px;height:1px;margin:12px 0 16px;background:linear-gradient(90deg,var(--gold),transparent)}
+  .lock p{font-size:14.5px;line-height:1.7;color:#c9def8;margin-bottom:18px}
+  .lock .login-btn{width:100%;padding:14px 22px;border-radius:999px;border:1.5px solid var(--cyan);
+    font-weight:700;font-size:15px;box-shadow:0 0 18px rgba(10,108,255,.5)}
+  .lock .login-btn:hover{background:rgba(10,108,255,.25)}
+  .lock .login-btn:disabled{opacity:.55;cursor:wait}
+  .lock .lock-links{display:flex;flex-direction:column;gap:6px;margin-top:16px;text-align:center}
+  .lock .lock-links button{padding:9px 12px;font-size:13.5px;color:#9fdcff;border-radius:10px}
+  .lock .lock-links button:hover{color:#fff;background:rgba(10,80,200,.25)}
+  .lock .form-error{display:none;margin-bottom:14px;padding:12px 14px;border-radius:12px;font-size:13.5px;
+    line-height:1.6;color:#ffd9d9;border:1px solid rgba(255,130,130,.55);background:rgba(90,16,16,.35)}
+  .lock .form-error.show{display:block}
+  .lock .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(110,200,255,.55);font-size:19px;color:#bfe6ff;display:grid;place-items:center}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);z-index:90;max-width:min(92vw,560px);padding:14px 22px;border-radius:999px;
+    font-size:14px;font-weight:600;text-align:center;color:#eaf6ff;opacity:0;pointer-events:none;transition:.3s;
+    background:rgba(4,24,60,.92);border:1px solid rgba(110,200,255,.65);box-shadow:0 16px 40px rgba(0,6,28,.7),0 0 22px rgba(10,108,255,.45)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
   @media (max-width:760px){
     .admin-main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
     .admin-nav{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid rgba(110,180,255,.2);padding:12px}
@@ -342,6 +391,8 @@
     .admin-head{padding:16px 18px 12px}
     .admin-head .deploy{margin-left:0;text-align:left;width:100%;order:3}
     .admin-head .close{margin-left:auto}
+    .admin-statusbar{padding:10px 16px}
+    .lock{padding:26px 22px 22px}
   }
 
   /* ---------- info sheet ---------- */
@@ -438,11 +489,11 @@
     </a>
     <nav class="top" aria-label="Main">
       <button class="active" data-panel="home">Home</button>
-      <button data-panel="profile">Profile</button>
-      <button data-panel="experience">Experience</button>
-      <button data-panel="achievements">Achievements</button>
-      <button data-panel="expertise">Expertise</button>
-      <button data-panel="contact">Contact</button>
+      <button data-panel="profile"><span data-menu-label="profile">Profile</span></button>
+      <button data-panel="experience"><span data-menu-label="experience">Experience</span></button>
+      <button data-panel="achievements"><span data-menu-label="achievements">Achievements</span></button>
+      <button data-panel="expertise"><span data-menu-label="expertise">Expertise</span></button>
+      <button data-panel="contact"><span data-menu-label="contact">Contact</span></button>
     </nav>
     <button class="connect" data-panel="contact">Let&rsquo;s Connect&nbsp; →</button>
   </header>
@@ -458,11 +509,11 @@
       <p class="intro rise d4" id="homeIntro">Building trust, driving growth, and creating lasting impact through experience, innovation, and integrity — over 32 years in gems, jewellery and global trade.</p>
 
       <nav class="menu glass rise d5" aria-label="Portfolio pages">
-        <button data-panel="profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>Profile<span class="chev">›</span></button>
-        <button data-panel="experience"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 13h18"/></svg></span>Experience<span class="chev">›</span></button>
-        <button data-panel="achievements"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>Achievements<span class="chev">›</span></button>
-        <button data-panel="expertise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>Expertise<span class="chev">›</span></button>
-        <button data-panel="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contact<span class="chev">›</span></button>
+        <button data-panel="profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span data-menu-label="profile">Profile</span><span class="chev">›</span></button>
+        <button data-panel="experience"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2M3 13h18"/></svg></span><span data-menu-label="experience">Experience</span><span class="chev">›</span></button>
+        <button data-panel="achievements"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span><span data-menu-label="achievements">Achievements</span><span class="chev">›</span></button>
+        <button data-panel="expertise"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span><span data-menu-label="expertise">Expertise</span><span class="chev">›</span></button>
+        <button data-panel="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span data-menu-label="contact">Contact</span><span class="chev">›</span></button>
       </nav>
     </section>
 
@@ -609,25 +660,32 @@
   </div>
 </div>
 
-<!-- admin sample for wcg deployment: logo, identity social, words, contact -->
+<!-- admin for wcg: logo, pages, identity social, words, contact - owner login + cloud save -->
 <div class="admin-back" id="adminBack" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
   <div class="admin glass">
     <div class="admin-head">
       <div>
-        <p class="kicker">Admin · Sample</p>
+        <p class="kicker">Admin · wcg</p>
         <h2 id="adminTitle">WC Portfolio Admin</h2>
       </div>
-      <p class="deploy">Deployment name<br /><b>wcg</b> · GitHub repo <b>wcg</b> · Vercel project <b>wcg</b></p>
+      <p class="deploy">Owner login<br /><b>infogemzlk@gmail.com</b></p>
+      <button class="save-cloud" id="saveCloudBtn" type="button">☁ Save to Cloud</button>
       <button class="close" id="adminClose" aria-label="Close Admin">✕</button>
+    </div>
+    <div class="admin-statusbar">
+      <span id="cloudStatus">☁ Connecting to cloud…</span>
+      <span id="cloudSavedAt"></span>
+      <button class="lock-btn" id="lockBtn" type="button">🔒 Lock Admin</button>
     </div>
     <div class="admin-main">
       <nav class="admin-nav" aria-label="Admin sections">
         <button class="active" data-admin="logo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h10l4 6-9 12L3 9zM3 9h18"/></svg></span>Logo</button>
+        <button data-admin="pages"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6"/></svg></span>Pages</button>
         <button data-admin="social"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M6.5 7.5 10 10M17.5 7.5 14 10M6.5 16.5 10 14M17.5 16.5 14 14"/></svg></span>Identity &amp; Social</button>
         <button data-admin="idcard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 17c.8-1.8 1.8-2.6 3-2.6s2.2.8 3 2.6M14 9h5M14 13h5"/></svg></span>Identity Card</button>
         <button data-admin="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg></span>Home Words</button>
         <button data-admin="contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contact &amp; Footer</button>
-        <button data-admin="deploy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Deployment · wcg</button>
+        <button data-admin="deploy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Cloud &amp; Backup</button>
       </nav>
       <div class="admin-body">
 
@@ -638,10 +696,21 @@
           <input id="logoInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden />
           <div class="logo-preview" id="logoPreview">
             <img id="logoPreviewImg" alt="Uploaded logo preview" />
-            <p><b>Logo updated ✓</b><br />Showing in all logo areas now.</p>
+            <p id="logoPreviewText"><b>Logo updated ✓</b><br />Showing in all logo areas now.</p>
           </div>
           <button class="remove" id="logoRemove" type="button">Back to GEMZ mark</button>
-          <p class="note">Sample preview on this page. In the real <b>wcg</b> Admin, the logo saves to cloud and every visitor sees it.</p>
+          <p class="note">After uploading, click <b>Save to Cloud</b> at the top — then every visitor sees your logo. No need to upload <b>index.html</b> again.</p>
+        </section>
+
+        <section class="admin-section wide" data-section="pages">
+          <h3>Pages — Menu &amp; Page Words</h3><div class="gold-line"></div>
+          <p>Edit every menu page here: <b>Profile, Experience, Achievements, Expertise and Contact</b>.
+             The <b>menu name</b> changes in the top menu bar and in the left menu card together.
+             Click a menu name on the home page to see that page.</p>
+          <p class="note" style="margin:0 0 20px"><b>How to write page words:</b> normal line = paragraph.
+             Start a line with <b>- </b> for a list line. Put <b>**words**</b> to make words bold.
+             Empty line = space. When finished, click <b>Save to Cloud</b> at the top.</p>
+          <div id="pageFields"></div>
         </section>
 
         <section class="admin-section" data-section="social">
@@ -668,7 +737,7 @@ Your World</textarea>
           <div class="field"><label for="idBasedInput">Based in</label><input id="idBasedInput" type="text" value="Sri Lanka" /></div>
           <div class="field"><label for="idFocusInput">Focus</label><input id="idFocusInput" type="text" value="Growth &amp; Innovation" /></div>
           <div class="field"><label for="qrLinkInput">QR eCard link</label><input id="qrLinkInput" type="url" value="https://is.gd/PgDFnH" />
-            <p class="hint">Clicking the QR opens this link. In the real wcg Admin the QR picture is made again from this link when saved.</p></div>
+            <p class="hint">Clicking the QR opens this link. Change the link and the QR picture is made again automatically — then Save to Cloud.</p></div>
         </section>
 
         <section class="admin-section" data-section="home">
@@ -693,17 +762,18 @@ Your World</textarea>
         </section>
 
         <section class="admin-section" data-section="deploy">
-          <h3>Deployment — wcg</h3><div class="gold-line"></div>
-          <p>This sample is prepared for the new deployment named <b>wcg</b>:</p>
+          <h3>Cloud &amp; Backup</h3><div class="gold-line"></div>
+          <p>Your words, pages, links and logo save to the <b>same cloud account as GEMZ Ai Studio</b> —
+             same owner email and password. Nothing new to set up.</p>
           <ul class="deploy-list">
-            <li><span class="no">1</span><span>New GitHub repository name: <b>wcg</b></span></li>
-            <li><span class="no">2</span><span>New Vercel project name: <b>wcg</b> (import the wcg GitHub repo)</span></li>
-            <li><span class="no">3</span><span>Upload to repo root: <b>index.html</b> + <b>admin.html</b>, with the <b>assets</b> folder</span></li>
-            <li><span class="no">4</span><span>Admin stays hidden for visitors — no Admin button in the footer. Owner opens it by adding <b>#admin</b> to the website address.</span></li>
-            <li><span class="no">5</span><span>Change logo / social links / words in Admin → Save to Cloud → visitors see the change.</span></li>
+            <li><span class="no">1</span><span>Open Admin: <b>wcg-plum.vercel.app/#admin</b> — visitors never see an Admin button.</span></li>
+            <li><span class="no">2</span><span>Log in with <b>infogemzlk@gmail.com</b> and your Ai Studio Admin password.</span></li>
+            <li><span class="no">3</span><span>Edit <b>Pages</b>, logo, social links or words.</span></li>
+            <li><span class="no">4</span><span>Click <b>Save to Cloud</b> at the top and wait for <b>Saved ✓</b>.</span></li>
+            <li><span class="no">5</span><span>Visitors see the change automatically — no <b>index.html</b> upload again.</span></li>
           </ul>
-          <button class="dl" id="downloadSettings" type="button">⬇ Download wcg Admin settings</button>
-          <p class="note">The download holds the words and links set in this Admin sample, ready for the wcg deployment. The logo picture file itself is uploaded again in the real Admin.</p>
+          <button class="dl" id="downloadSettings" type="button">⬇ Download backup of Admin words &amp; links</button>
+          <p class="note">The download is only a backup copy for safety. Normal saving is <b>Save to Cloud</b>.</p>
         </section>
 
       </div>
@@ -711,6 +781,39 @@ Your World</textarea>
   </div>
 </div>
 
+<!-- owner login: hidden Admin opens only with #admin -->
+<div class="lock-back" id="lockBack" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock glass">
+    <button class="close" id="lockClose" aria-label="Close login">✕</button>
+    <p class="kicker">Admin · Owner Only</p>
+    <h2 id="lockTitle">WC Portfolio Admin</h2>
+    <div class="gold-line"></div>
+    <p id="lockSub">Log in with your owner email and password — the same login as your GEMZ Ai Studio Admin.</p>
+    <div class="form-error" id="lockError" role="alert"></div>
+    <form id="loginForm">
+      <div class="field"><label for="loginEmail">Owner email</label>
+        <input id="loginEmail" type="email" value="infogemzlk@gmail.com" autocomplete="username" /></div>
+      <div class="field"><label for="loginPw">Password</label>
+        <input id="loginPw" type="password" autocomplete="current-password" placeholder="Your Admin password" /></div>
+      <button class="login-btn" id="loginBtn" type="submit">Log in to Admin</button>
+      <div class="lock-links">
+        <button type="button" id="forgotPwBtn">Forgot password? Send reset email</button>
+        <button type="button" id="localPreviewBtn">Preview Admin without login (cannot save to cloud)</button>
+      </div>
+    </form>
+    <form id="recoveryForm" style="display:none">
+      <div class="field"><label for="recoveryPw">New password</label>
+        <input id="recoveryPw" type="password" autocomplete="new-password" placeholder="Minimum 6 characters" /></div>
+      <div class="field"><label for="recoveryPw2">New password again</label>
+        <input id="recoveryPw2" type="password" autocomplete="new-password" placeholder="Type the same password" /></div>
+      <button class="login-btn" id="recoveryBtn" type="submit">Save new password</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1" integrity="sha384-V+KTTH5qFQ2FKXkwDJbJkd5KhuoOBeWMCGwL6IS/ahG129RyLqS6OGJVfo2DPCyJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 <script>
 (function(){
   "use strict";
@@ -720,55 +823,93 @@ Your World</textarea>
      so an animation error can never leave Contact or any menu item dead.
      contactBody and its helpers are function declarations in this same
      script, so they are available here. */
-  /* ---------- info sheet ---------- */
-  var PANELS = {
+  /* ---------- info sheet: menu pages (words edited in Admin -> Pages) ---------- */
+  var PAGE_ORDER = ["profile", "experience", "achievements", "expertise", "contact"];
+  var PAGE_DEFAULTS = {
     profile: {
-      kicker: "Profile", title: "Wasantha Chandrakumara",
-      body: "<p>Chief Executive Officer with over 32 years of leadership in gemstones, fine jewellery, " +
-            "watch design and international trade. Founder of GEMZ and GEMZ AI Studio — building trust, " +
-            "driving growth, and creating lasting impact through experience, innovation, and integrity.</p>" +
-            "<ul><li><b>Based in</b> — Sri Lanka, working with partners across Asia and beyond</li>" +
-            "<li><b>Focus</b> — Growth &amp; innovation in gems, jewellery and digital business</li></ul>"
+      menu: "Profile", kicker: "Profile", title: "Wasantha Chandrakumara",
+      body: "Chief Executive Officer with over 32 years of leadership in gemstones, fine jewellery, " +
+            "watch design and international trade. Founder of GEMZ and GEMZ AI Studio \u2014 building trust, " +
+            "driving growth, and creating lasting impact through experience, innovation, and integrity.\n\n" +
+            "- **Based in** \u2014 Sri Lanka, working with partners across Asia and beyond\n" +
+            "- **Focus** \u2014 Growth & innovation in gems, jewellery and digital business"
     },
     experience: {
-      kicker: "Work Experience", title: "Executive Journey",
-      body: "<ul>" +
-            "<li><span>2023 – 2026</span> · <b>Chief Executive Officer</b> — Guangzhou Lanka</li>" +
-            "<li><span>2018 – 2023</span> · <b>Chief Executive Officer</b> — Vivid Diamond</li>" +
-            "<li><span>2015 – 2018</span> · <b>Chief Executive Officer</b> — Blue Diamonds PLC</li>" +
-            "<li><span>From 1996</span> · <b>Live Art Export</b> — gem &amp; jewellery export leadership</li>" +
-            "<li><span>Est. 1991</span> · <b>GEMZ</b> — fine gem &amp; jewellery, made to be treasured</li></ul>"
+      menu: "Experience", kicker: "Work Experience", title: "Executive Journey",
+      body: "- 2023 \u2013 2026 \u00b7 **Chief Executive Officer** \u2014 Guangzhou Lanka\n" +
+            "- 2018 \u2013 2023 \u00b7 **Chief Executive Officer** \u2014 Vivid Diamond\n" +
+            "- 2015 \u2013 2018 \u00b7 **Chief Executive Officer** \u2014 Blue Diamonds PLC\n" +
+            "- From 1996 \u00b7 **Live Art Export** \u2014 gem & jewellery export leadership\n" +
+            "- Est. 1991 \u00b7 **GEMZ** \u2014 fine gem & jewellery, made to be treasured"
     },
     achievements: {
-      kicker: "Achievements", title: "A Record of Trust",
-      body: "<ul>" +
-            "<li><b>Over 32 years</b> leading gem, jewellery and global trade businesses</li>" +
-            "<li><b>CEO leadership</b> across Sri Lanka and international markets</li>" +
-            "<li><b>GEMZ</b> — a Ceylon gem &amp; jewellery house, est. 1991</li>" +
-            "<li><b>GEMZ AI Studio</b> — digital identity, e-cards and AI media for business</li></ul>"
+      menu: "Achievements", kicker: "Achievements", title: "A Record of Trust",
+      body: "- **Over 32 years** leading gem, jewellery and global trade businesses\n" +
+            "- **CEO leadership** across Sri Lanka and international markets\n" +
+            "- **GEMZ** \u2014 a Ceylon gem & jewellery house, est. 1991\n" +
+            "- **GEMZ AI Studio** \u2014 digital identity, e-cards and AI media for business"
     },
     expertise: {
-      kicker: "Expertise", title: "Areas of Mastery",
-      body: "<ul>" +
-            "<li><b>CEO Leadership</b> — corporate strategy &amp; growth</li>" +
-            "<li><b>Gemology</b> — Ceylon sapphires &amp; fine gemstones</li>" +
-            "<li><b>Jewellery Design</b> — luxury pieces, made to be treasured</li>" +
-            "<li><b>Watch Design</b> — a watch worth a closer look</li>" +
-            "<li><b>AI Studio</b> — e-cards, e-posts &amp; AI models for marketing</li>" +
-            "<li><b>Global Trade</b> — international business &amp; partnerships</li></ul>"
+      menu: "Expertise", kicker: "Expertise", title: "Areas of Mastery",
+      body: "- **CEO Leadership** \u2014 corporate strategy & growth\n" +
+            "- **Gemology** \u2014 Ceylon sapphires & fine gemstones\n" +
+            "- **Jewellery Design** \u2014 luxury pieces, made to be treasured\n" +
+            "- **Watch Design** \u2014 a watch worth a closer look\n" +
+            "- **AI Studio** \u2014 e-cards, e-posts & AI models for marketing\n" +
+            "- **Global Trade** \u2014 international business & partnerships"
     },
     contact: {
-      kicker: "Contact", title: "Let&rsquo;s Connect",
-      body: "<p>Scan the QR code on my identity card, or reach me directly:</p>" +
-            "<div class='actions'>" +
-            "<a href='mailto:infogemzlk@gmail.com'>✉ infogemzlk@gmail.com</a>" +
-            "<a href='tel:+94712880220'>☎ +94 712 880 220</a>" +
-            "<a href='https://wa.me/94777880220' target='_blank' rel='noopener'>WhatsApp</a>" +
-            "<a href='https://www.gemz.lk/' target='_blank' rel='noopener'>gemz.lk</a>" +
-            "<a href='https://aistudio.gemz.lk/' target='_blank' rel='noopener'>aistudio.gemz.lk</a>" +
-            "</div>"
+      menu: "Contact", kicker: "Contact", title: "Let's Connect",
+      body: "Scan the QR code on my identity card, or reach me directly:"
     }
   };
+  function pageData(key){
+    var d = PAGE_DEFAULTS[key] || {};
+    function field(suffix, fallback){
+      var el = document.getElementById("page-" + key + "-" + suffix);
+      var v = el ? el.value : "";
+      return (v && v.trim()) ? v : fallback;
+    }
+    return {
+      menu: field("menu", d.menu || key),
+      kicker: field("kicker", d.kicker || ""),
+      title: field("title", d.title || ""),
+      body: field("body", d.body || "")
+    };
+  }
+  /* plain words -> page: "- " list lines, **bold**, blank line = new paragraph;
+     a date before the first middle dot in a list line shows in gold, like before */
+  function richText(s){
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  }
+  function renderPageBody(text){
+    var lines = String(text || "").split(/\r?\n/), html = "", inList = false, para = [];
+    function flushPara(){
+      if (para.length){ html += "<p>" + para.map(richText).join("<br />") + "</p>"; para = []; }
+    }
+    function closeList(){ if (inList){ html += "</ul>"; inList = false; } }
+    lines.forEach(function(line){
+      var trimmed = line.trim();
+      if (!trimmed){ flushPara(); closeList(); return; }
+      if (/^[-\u2022]\s+/.test(trimmed)){
+        flushPara();
+        if (!inList){ html += "<ul>"; inList = true; }
+        var item = trimmed.replace(/^[-\u2022]\s+/, "");
+        var splitAt = item.indexOf(" \u00b7 ");
+        if (splitAt > 0 && /\d/.test(item.slice(0, splitAt))){
+          html += "<li><span>" + richText(item.slice(0, splitAt)) + "</span> \u00b7 " +
+                  richText(item.slice(splitAt + 3)) + "</li>";
+        } else {
+          html += "<li>" + richText(item) + "</li>";
+        }
+      } else {
+        closeList();
+        para.push(trimmed);
+      }
+    });
+    flushPara(); closeList();
+    return html;
+  }
   var back = document.getElementById("sheetBack");
   function setActive(name){
     document.querySelectorAll("[data-panel]").forEach(function(b){
@@ -777,13 +918,16 @@ Your World</textarea>
   }
   function openPanel(name){
     if (name === "home"){ closePanel(); setActive("home"); window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"}); return; }
-    var p = PANELS[name]; if (!p) return;
+    if (PAGE_ORDER.indexOf(name) === -1) return;
+    var p = pageData(name);
     document.getElementById("sheetKicker").textContent = p.kicker;
-    document.getElementById("sheetTitle").innerHTML = p.title;
-    var body = p.body;
+    document.getElementById("sheetTitle").textContent = p.title;
+    var body;
     if (name === "contact"){
-      try { body = contactBody() || p.body; } catch (err) { body = p.body; }
-      if (body.indexOf("<a ") === -1) body = p.body;
+      try { body = contactBody(); } catch (err) { body = renderPageBody(p.body); }
+      if (!body || body.indexOf("<a ") === -1) body = renderPageBody(p.body);
+    } else {
+      body = renderPageBody(p.body);
     }
     document.getElementById("sheetBody").innerHTML = body;
     back.classList.add("open");
@@ -908,7 +1052,7 @@ Your World</textarea>
   });
 
 
-  /* ---------- admin sample (wcg): logo, identity social, words, contact ---------- */
+  /* ---------- admin (wcg): pages, logo, identity social, words, contact, cloud ---------- */
   function esc(v){ return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ""; }
@@ -976,9 +1120,11 @@ Your World</textarea>
 
   /* live word editing */
   function dots(v){ return esc(v).replace(/·/g, "<i>·</i>"); }
+  var APPLIERS = {};
   function bind(inputId, apply){
     var el = document.getElementById(inputId);
     if (!el) return;
+    APPLIERS[inputId] = apply;
     el.addEventListener("input", function(){ apply(el.value); });
     apply(el.value);
   }
@@ -997,7 +1143,11 @@ Your World</textarea>
   bind("idRoleInput", setText("idRole"));
   bind("idBasedInput", setText("idBased"));
   bind("idFocusInput", setText("idFocus"));
-  bind("qrLinkInput", function(v){ document.getElementById("qrLink").href = webUrl(v) || "#"; });
+  bind("qrLinkInput", function(v){
+    var link = webUrl(v);
+    document.getElementById("qrLink").href = link || "#";
+    updateQr(link);
+  });
   bind("storyTitleInput", setText("storyTitle"));
   bind("storyTextInput", function(v){
     document.getElementById("storyText").innerHTML = esc(v).replace(/\n/g, "<br />");
@@ -1013,7 +1163,7 @@ Your World</textarea>
     var email = val("contactEmailInput"), phone = val("contactPhoneInput"),
         whats = val("contactWhatsInput"), site = val("contactSiteInput"), ai = val("contactAiInput");
     function siteName(u){ return u.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, ""); }
-    return "<p>Scan the QR code on my identity card, or reach me directly:</p><div class='actions'>" +
+    return renderPageBody(pageData("contact").body) + "<div class='actions'>" +
       (email ? "<a href='mailto:" + esc(email) + "'>✉ " + esc(email) + "</a>" : "") +
       (phone ? "<a href='tel:+" + digits(phone) + "'>☎ " + esc(phone) + "</a>" : "") +
       (whats ? "<a href='https://wa.me/" + digits(whats) + "' target='_blank' rel='noopener'>WhatsApp</a>" : "") +
@@ -1022,21 +1172,367 @@ Your World</textarea>
       "</div>";
   }
 
-  /* admin open / close / sections — hidden: owner opens it with #admin, no footer button */
+  /* ---------- toast + cloud status ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3600);
+  }
+  function setCloudStatus(msg, kind){
+    var el = document.getElementById("cloudStatus");
+    el.textContent = msg;
+    el.className = kind || "";
+  }
+  var userEdited = false;
+  function markDirty(){
+    userEdited = true;
+    if (cloudUser) setCloudStatus("✎ Changes not saved yet — click Save to Cloud at the top.", "warn");
+    else if (localPreview) setCloudStatus("👁 Preview only — changes show on this page but do NOT go live. Lock Admin, log in, then Save to Cloud.", "warn");
+  }
+
+  /* ---------- pages edit: one box set for every menu page ---------- */
+  var pageFields = document.getElementById("pageFields");
+  PAGE_ORDER.forEach(function(key){
+    var d = PAGE_DEFAULTS[key];
+    var fs = document.createElement("fieldset");
+    fs.className = "page-edit";
+    fs.innerHTML = "<legend>" + esc(d.menu) + " page</legend>" +
+      '<div class="field-row">' +
+        '<div class="field"><label for="page-' + key + '-menu">Menu name</label>' +
+          '<input id="page-' + key + '-menu" type="text" value="' + esc(d.menu) + '" /></div>' +
+        '<div class="field"><label for="page-' + key + '-kicker">Small top word</label>' +
+          '<input id="page-' + key + '-kicker" type="text" value="' + esc(d.kicker) + '" /></div>' +
+      "</div>" +
+      '<div class="field"><label for="page-' + key + '-title">Page title</label>' +
+        '<input id="page-' + key + '-title" type="text" value="' + esc(d.title) + '" /></div>' +
+      '<div class="field"><label for="page-' + key + '-body">Page words</label>' +
+        '<textarea class="page-body" id="page-' + key + '-body">' + esc(d.body) + "</textarea>" +
+        '<p class="hint">' + (key === "contact"
+          ? "Buttons under these words come from Contact &amp; Footer below — email, phone, WhatsApp and websites."
+          : "Start a line with <b>- </b> for a list line. <b>**words**</b> = bold. Empty line = space.") +
+        "</p></div>";
+    pageFields.appendChild(fs);
+  });
+  function updateMenuLabels(){
+    PAGE_ORDER.forEach(function(key){
+      document.querySelectorAll('[data-menu-label="' + key + '"]').forEach(function(el){
+        el.textContent = pageData(key).menu;
+      });
+    });
+  }
+  PAGE_ORDER.forEach(function(key){
+    ["menu", "kicker", "title", "body"].forEach(function(suffix){
+      document.getElementById("page-" + key + "-" + suffix)
+        .addEventListener("input", updateMenuLabels);
+    });
+  });
+  updateMenuLabels();
+
+  /* ---------- QR picture made again from the eCard link ---------- */
+  function updateQr(link){
+    var img = document.querySelector(".qr img");
+    if (!img) return;
+    if (!link || link.indexOf("PgDFnH") > -1){ img.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA94AAAPeAQAAAADSFv+GAAAACXBIWXMAAQHQAAEB0AGqwMnsAAAEHElEQVR4nO3dS27jOBQF0MdygB46O+ilOEu3l1I7iOcW1APLEcVPZFelUm7o3JFpfQ7A2cMTyTTGX8vw4+/ZEXA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HA6Hw+Hw38FTN2/LG08ppWKYUnqJiHP3FS8r+LcGDofD4XA4HA6Hw+HPh5eFY0TsLtVf59ePn0P2RFrelW3EdDhW70jVPxuedjgcDofD4XA4HA6HP4Kf2w3QlNI/45yI2E0/j9erxc2dPuwK/j2Bw+FwOBwOh8PhcPjz4Y1e6nry1mrWIn34UJvtTjscDofD4XA4HA6Hw78GH1JK/87t1EtE7Nu91D+Af2XgcDgcDofD4XA4HP58eKes3Hf7ortLxHm5xvTcWHIa97RWtzvtcDgcDofD4XA4HA6/Fx/qzXlf67sO87rU93l4y6l+x3349wUOh8PhcDgcDofD4c+Hl73U1QboUJebReO134cts91ph8PhcDgcDofD4XB4O+MyMbdHixzGKsXN07/3PTuO42W70w6Hw+FwOBwOh8Ph8Hb6hWentIx5u6RsOM5f/GZXbznWkCoVDofD4XA4HA6Hw+FV7vviNzt6ZjfO2yWl6zAi4vT28Wy2mdLwErF/n2++LF+73WmHw+FwOBwOh8PhcHg77W5pkaJbGrHYPSnrlhat1V322mKolwqHw+FwOBwOh8Ph8DqfV6mrw/yb3qi2/C2WuKpS4XA4HA6Hw+FwOBz+eYoSNapaMq9D65sj5oWo0W2tNp5VpcLhcDgcDofD4XA4vEq5LnXKbSHqOA8P19/D9MThGDFeh/lC1LRYiJrHulQ4HA6Hw+FwOBwOh6+lU6VmGV66R6BOdWh/f6Tb8DBWRWvElqcdDofD4XA4HA6Hw+Ht9L/4PV5vKE5EvZWhxcrTwzg2KtmVQ222O+1wOBwOh8PhcDgcDm8mtbukvbvrr3annN4iYnm16LTWGbY77XA4HA6Hw+FwOBwOb6e9IVIjUz803xApmmfNvIc9fuFwOBwOh8PhcDgc/ktprEttdEtvmykVa0vH5dUp2SLWIc1D61LhcDgcDofD4XA4HP6L+Dl9ZH1/pay1OszPpbg2T3/Owzvx7wkcDofD4XA4HA6Hw58PX69BGzmn5ra94/KcmnTtpX6S7U47HA6Hw+FwOBwOh8ObebhKzb8HLsrSiNiN3au++IXD4XA4HA6Hw+Fw+Fo6VWrngNRxbo9mhef+PeLU7Zr29/jd8LTD4XA4HA6Hw+FwOLydh/b4nX7u25v61jsAF7HHLxwOh8PhcDgcDofDP81j56V+bZyXCofD4XA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HA6Hw+FwOBwOh8PhcDgcDofD4XA4HP7/wf8Da6HY94yXGJoAAAAASUVORK5CYII="; return; }
+    if (window.QRCode){
+      try {
+        var holder = document.createElement("div");
+        new QRCode(holder, { text: link, width: 240, height: 240,
+                             correctLevel: QRCode.CorrectLevel.M });
+        var canvas = holder.querySelector("canvas");
+        var qimg = holder.querySelector("img");
+        if (canvas){ img.src = canvas.toDataURL("image/png"); return; }
+        if (qimg && qimg.src){ img.src = qimg.src; return; }
+      } catch (e) { /* QR library unavailable: keep the built-in QR picture */ }
+    }
+  }
+
+  /* ---------- one logo upload -> all logo areas, saved to cloud ---------- */
+  var logoSlots = Array.prototype.slice.call(document.querySelectorAll(".logo-slot"));
+  var logoOriginals = logoSlots.map(function(el){ return el.innerHTML; });
+  var logoCloudUrl = "", pendingLogoFile = null, logoObjectUrl = null;
+  function showLogo(src, previewText){
+    logoSlots.forEach(function(el){
+      el.innerHTML = "";
+      var img = document.createElement("img");
+      img.className = "logo-img"; img.src = src; img.alt = "GEMZ logo";
+      el.appendChild(img);
+    });
+    document.getElementById("logoPreviewImg").src = src;
+    document.getElementById("logoPreviewText").innerHTML = previewText;
+    document.getElementById("logoPreview").classList.add("show");
+    document.getElementById("logoRemove").classList.add("show");
+  }
+  function setLogo(url){
+    logoCloudUrl = url || "";
+    pendingLogoFile = null;
+    if (logoCloudUrl){
+      showLogo(logoCloudUrl, "<b>Logo saved in cloud ✓</b><br />Showing in all logo areas.");
+    } else {
+      logoSlots.forEach(function(el, i){ el.innerHTML = logoOriginals[i]; });
+      document.getElementById("logoPreview").classList.remove("show");
+      document.getElementById("logoRemove").classList.remove("show");
+    }
+  }
+  function prepareLogo(file){
+    /* small logo is enough: shrink big pictures to 512px, keep transparency */
+    if (!file || file.type === "image/svg+xml") return Promise.resolve(file);
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        var max = Math.max(img.naturalWidth, img.naturalHeight);
+        if (!max || max <= 512){ URL.revokeObjectURL(url); resolve(file); return; }
+        var scale = 512 / max;
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.naturalWidth * scale);
+        canvas.height = Math.round(img.naturalHeight * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        if (canvas.toBlob){
+          canvas.toBlob(function(blob){ resolve(blob || file); }, "image/png");
+        } else resolve(file);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
+      img.src = url;
+    });
+  }
+  function uploadLogo(){
+    if (!pendingLogoFile) return Promise.resolve(logoCloudUrl);
+    if (!sb || !cloudUser) return Promise.reject(new Error("Log in first to upload the logo to cloud."));
+    var file = pendingLogoFile;
+    return prepareLogo(file).then(function(blob){
+      var type = blob.type || file.type || "image/png";
+      var ext = type.indexOf("svg") > -1 ? "svg" : type.indexOf("jpeg") > -1 ? "jpg" :
+                type.indexOf("webp") > -1 ? "webp" : "png";
+      var path = "wcg/logo-" + Date.now() + "." + ext;
+      return sb.storage.from(SB_BUCKET).upload(path, blob, { contentType: type, upsert: false })
+        .then(function(res){
+          if (res.error) throw res.error;
+          var pub = sb.storage.from(SB_BUCKET).getPublicUrl(path);
+          var url = pub && pub.data ? pub.data.publicUrl : "";
+          if (!url) throw new Error("Logo uploaded but its cloud link could not be read.");
+          pendingLogoFile = null;
+          logoCloudUrl = url;
+          showLogo(url, "<b>Logo uploaded to cloud ✓</b><br />Now click Save to Cloud to publish it.");
+          return url;
+        });
+    });
+  }
+  document.getElementById("logoInput").addEventListener("change", function(e){
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    pendingLogoFile = file;
+    if (logoObjectUrl) URL.revokeObjectURL(logoObjectUrl);
+    logoObjectUrl = URL.createObjectURL(file);
+    showLogo(logoObjectUrl, "<b>Logo ready ✓</b><br />Showing in all logo areas. Click Save to Cloud to publish.");
+    markDirty();
+    if (cloudUser){
+      uploadLogo().then(function(){
+        toast("Logo uploaded to cloud ✓ Click Save to Cloud to publish.");
+      }).catch(function(err){
+        toast("Logo upload failed: " + (err && err.message ? err.message : err));
+      });
+    }
+  });
+  document.getElementById("logoRemove").addEventListener("click", function(){
+    setLogo("");
+    document.getElementById("logoInput").value = "";
+    markDirty();
+    toast("Back to GEMZ mark. Click Save to Cloud to publish.");
+  });
+
+  /* ---------- all Admin words: collect for cloud / apply from cloud ---------- */
+  var TEXT_FIELDS = ["homeEstInput", "homeNameInput", "homeCeoInput", "homeRolesInput",
+    "homeIntroInput", "idNameInput", "idSubInput", "idRoleInput", "idBasedInput",
+    "idFocusInput", "qrLinkInput", "storyTitleInput", "storyTextInput",
+    "contactEmailInput", "contactPhoneInput", "contactWhatsInput",
+    "contactSiteInput", "contactAiInput"];
+  function collectSettings(){
+    var fields = {}, social = {}, pages = {};
+    TEXT_FIELDS.forEach(function(id){ fields[id] = val(id); });
+    SOCIALS.forEach(function(soc){ social[soc.key] = val("social-" + soc.key); });
+    PAGE_ORDER.forEach(function(key){
+      pages[key] = {
+        menu: val("page-" + key + "-menu"),
+        kicker: val("page-" + key + "-kicker"),
+        title: val("page-" + key + "-title"),
+        body: document.getElementById("page-" + key + "-body").value
+      };
+    });
+    return { version: 1, logo: logoCloudUrl, fields: fields, social: social, pages: pages };
+  }
+  function applySettings(data){
+    if (!data || typeof data !== "object") return;
+    if (data.fields) TEXT_FIELDS.forEach(function(id){
+      if (typeof data.fields[id] === "string"){
+        document.getElementById(id).value = data.fields[id];
+        if (APPLIERS[id]) APPLIERS[id](data.fields[id]);
+      }
+    });
+    if (data.social) SOCIALS.forEach(function(soc){
+      if (typeof data.social[soc.key] === "string")
+        document.getElementById("social-" + soc.key).value = data.social[soc.key];
+    });
+    renderSocial();
+    if (data.pages) PAGE_ORDER.forEach(function(key){
+      var pg = data.pages[key]; if (!pg) return;
+      ["menu", "kicker", "title", "body"].forEach(function(suffix){
+        if (typeof pg[suffix] === "string")
+          document.getElementById("page-" + key + "-" + suffix).value = pg[suffix];
+      });
+    });
+    updateMenuLabels();
+    if (typeof data.logo === "string") setLogo(data.logo);
+  }
+
+  /* ---------- cloud: same Supabase account as GEMZ Ai Studio ----------
+     wcg keeps its own row (id 2) in the settings table and its logo in
+     the wcg/ folder of the media bucket, so Ai Studio content (row 1)
+     is never touched and no new setup or SQL is needed. Public visitors
+     can read; only the owner login can save. */
+  var SB_URL = "https://hkdgsmfhpjqqhdejoefr.supabase.co";
+  var SB_KEY = "sb_publishable_ypWNZyPv9Dnw5yT-5aUV8w_71D3Peu9";
+  var OWNER_EMAIL = "infogemzlk@gmail.com";
+  var SB_TABLE = "gas_site_settings", SB_ROW = 2, SB_BUCKET = "gas-media";
+  var sb = null, cloudUser = null, localPreview = false, cloudLoaded = false;
+
+  function isOwner(user){
+    return !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL);
+  }
+  function updateCloudUI(){
+    var btn = document.getElementById("saveCloudBtn");
+    if (btn && !btn.disabled)
+      btn.textContent = cloudUser ? "☁ Save to Cloud" : "☁ Save to Cloud (log in first)";
+  }
+  function loadCloudSettings(){
+    if (!sb) return Promise.resolve(false);
+    return sb.from(SB_TABLE).select("data,updated_at").eq("id", SB_ROW).maybeSingle()
+      .then(function(res){
+        if (res.error){
+          setCloudStatus("⚠ Cloud words could not be loaded (" + res.error.message +
+            "). Website is showing its built-in words.", "warn");
+          return false;
+        }
+        cloudLoaded = true;
+        if (res.data && res.data.data && Object.keys(res.data.data).length){
+          if (userEdited){
+            setCloudStatus("☁ Cloud connected ✓ Your edits on this page were kept — Save to Cloud to publish them.", "warn");
+            return true;
+          }
+          applySettings(res.data.data);
+          setCloudStatus("☁ Cloud connected ✓ Live words loaded from cloud" +
+            (res.data.updated_at ? " (last saved " + new Date(res.data.updated_at).toLocaleString() + ")" : "") + ".", "ok");
+        } else {
+          setCloudStatus("☁ Cloud connected ✓ First time: log in, edit Pages / logo / words, then Save to Cloud.", "ok");
+        }
+        return true;
+      })
+      .catch(function(err){
+        setCloudStatus("⚠ Cloud could not be reached (" +
+          (err && err.message ? err.message : err) + "). Website is showing its built-in words.", "warn");
+        return false;
+      });
+  }
+  function saveToCloud(){
+    var btn = document.getElementById("saveCloudBtn");
+    if (!sb){ toast("Cloud library could not load. Check internet and try again."); return; }
+    if (!cloudUser){
+      toast("Log in with your owner email first — preview cannot save live.");
+      setCloudStatus("⚠ Not logged in. Lock Admin, open #admin again, and log in with " +
+        OWNER_EMAIL + " to Save to Cloud. Your edits stay on this page.", "warn");
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Saving to cloud…";
+    uploadLogo().then(function(){
+      var payload = { id: SB_ROW, data: collectSettings(), updated_at: new Date().toISOString() };
+      return sb.from(SB_TABLE).upsert(payload, { onConflict: "id" });
+    }).then(function(res){
+      btn.disabled = false;
+      updateCloudUI();
+      if (res && res.error) throw res.error;
+      cloudLoaded = true;
+      var when = new Date().toLocaleString();
+      document.getElementById("cloudSavedAt").textContent = "Saved ✓ " + when;
+      setCloudStatus("☁ Saved to cloud ✓ " + when + ". Visitors now see this version — no index.html upload needed.", "ok");
+      toast("Saved to cloud ✓ Live website updated for everyone.");
+    }).catch(function(err){
+      btn.disabled = false;
+      updateCloudUI();
+      var msg = err && err.message ? err.message : String(err);
+      document.getElementById("cloudSavedAt").textContent = "Save failed: " + msg;
+      setCloudStatus("⚠ Save to Cloud failed: " + msg + " — check internet and login, then save again.", "warn");
+      toast("Save to Cloud failed: " + msg);
+    });
+  }
+  document.getElementById("saveCloudBtn").addEventListener("click", saveToCloud);
+  document.getElementById("adminBack").addEventListener("input", markDirty);
+
+  /* ---------- hidden Admin: owner login, no footer button ---------- */
   var adminBack = document.getElementById("adminBack");
-  function openAdmin(){
+  var lockBack = document.getElementById("lockBack");
+  function isRecoveryHash(){ return /type=recovery/.test(location.hash || ""); }
+  function isAdminHash(){ return location.hash === "#admin" || isRecoveryHash(); }
+  function cleanAdminUrl(){
+    if (isAdminHash()) history.replaceState(null, "", location.pathname + location.search);
+  }
+  function showLockError(msg){
+    var el = document.getElementById("lockError");
+    el.textContent = msg || "";
+    el.classList.toggle("show", !!msg);
+  }
+  function showLock(mode){
+    showLockError("");
+    document.getElementById("loginForm").style.display = mode === "recovery" ? "none" : "";
+    document.getElementById("recoveryForm").style.display = mode === "recovery" ? "" : "none";
+    document.getElementById("lockSub").textContent = mode === "recovery"
+      ? "Password reset: set your new owner password below. This is the same password for GEMZ Ai Studio Admin."
+      : "Log in with your owner email and password — the same login as your GEMZ Ai Studio Admin.";
+    lockBack.classList.add("open");
+    var first = document.getElementById(mode === "recovery" ? "recoveryPw" : "loginPw");
+    setTimeout(function(){ first.focus(); }, 60);
+  }
+  function hideLock(){
+    lockBack.classList.remove("open");
+    showLockError("");
+    lockBack.querySelectorAll('input[type="password"]').forEach(function(i){ i.value = ""; });
+  }
+  function openAdminPanel(){
+    hideLock();
     adminBack.classList.add("open");
+    updateCloudUI();
     document.getElementById("adminClose").focus();
   }
   function closeAdmin(){
+    if (!adminBack.classList.contains("open")) return;
     adminBack.classList.remove("open");
-    if (location.hash === "#admin") history.replaceState(null, "", location.pathname + location.search);
+    cleanAdminUrl();
   }
-  function adminFromHash(){ if (location.hash === "#admin") openAdmin(); }
+  function closeLock(){
+    if (!lockBack.classList.contains("open")) return;
+    hideLock();
+    cleanAdminUrl();
+  }
+  function requestAdmin(){
+    if (cloudUser || localPreview){ openAdminPanel(); return; }
+    showLock(isRecoveryHash() ? "recovery" : "login");
+    if (sb) sb.auth.getSession().then(function(res){
+      var user = res && res.data && res.data.session && res.data.session.user;
+      if (isOwner(user) && !isRecoveryHash()){
+        cloudUser = user;
+        openAdminPanel();
+        toast("Welcome back, owner ✓ Admin opened.");
+      }
+    }).catch(function(){});
+  }
+  function adminFromHash(){ if (isAdminHash()) requestAdmin(); }
   window.addEventListener("hashchange", adminFromHash);
-  adminFromHash();
   document.getElementById("adminClose").addEventListener("click", closeAdmin);
+  document.getElementById("lockClose").addEventListener("click", closeLock);
   adminBack.addEventListener("click", function(e){ if (e.target === adminBack) closeAdmin(); });
+  lockBack.addEventListener("click", function(e){ if (e.target === lockBack) closeLock(); });
   document.querySelectorAll("[data-admin]").forEach(function(btn){
     btn.addEventListener("click", function(){
       var name = btn.getAttribute("data-admin");
@@ -1046,67 +1542,145 @@ Your World</textarea>
       });
     });
   });
-
-  /* one logo upload -> all logo areas */
-  var logoSlots = Array.prototype.slice.call(document.querySelectorAll(".logo-slot"));
-  var logoOriginals = logoSlots.map(function(el){ return el.innerHTML; });
-  var logoUrl = null, logoName = "";
-  document.getElementById("logoInput").addEventListener("change", function(e){
-    var file = e.target.files && e.target.files[0]; if (!file) return;
-    logoName = file.name;
-    if (logoUrl) URL.revokeObjectURL(logoUrl);
-    logoUrl = URL.createObjectURL(file);
-    logoSlots.forEach(function(el){
-      el.innerHTML = "";
-      var img = document.createElement("img");
-      img.className = "logo-img"; img.src = logoUrl; img.alt = "GEMZ logo";
-      el.appendChild(img);
-    });
-    document.getElementById("logoPreviewImg").src = logoUrl;
-    document.getElementById("logoPreview").classList.add("show");
-    document.getElementById("logoRemove").classList.add("show");
+  document.getElementById("lockBtn").addEventListener("click", function(){
+    localPreview = false;
+    cloudUser = null;
+    if (sb) sb.auth.signOut().catch(function(){});
+    closeAdmin();
+    updateCloudUI();
+    toast("Admin locked 🔒 Open #admin and log in to edit again.");
   });
-  document.getElementById("logoRemove").addEventListener("click", function(){
-    logoSlots.forEach(function(el, i){ el.innerHTML = logoOriginals[i]; });
-    if (logoUrl){ URL.revokeObjectURL(logoUrl); logoUrl = null; }
-    logoName = "";
-    document.getElementById("logoInput").value = "";
-    document.getElementById("logoPreview").classList.remove("show");
-    this.classList.remove("show");
-  });
-
-  /* download settings prepared for the wcg deployment */
-  document.getElementById("downloadSettings").addEventListener("click", function(){
-    var social = {};
-    SOCIALS.forEach(function(soc){ social[soc.key] = val("social-" + soc.key); });
-    var settings = {
-      deployment: { name: "wcg", githubRepo: "wcg", vercelProject: "wcg" },
-      logoFile: logoName || "(upload logo in Admin)",
-      identitySocial: social,
-      identityArea: { heading: val("storyTitleInput"), words: val("storyTextInput") },
-      identityCard: {
-        name: val("idNameInput"), underName: val("idSubInput"), role: val("idRoleInput"),
-        basedIn: val("idBasedInput"), focus: val("idFocusInput"), qrLink: val("qrLinkInput")
-      },
-      homeWords: {
-        goldenLine: val("homeEstInput"), name: val("homeNameInput"), title: val("homeCeoInput"),
-        roles: val("homeRolesInput"), introduction: val("homeIntroInput")
-      },
-      contact: {
-        email: val("contactEmailInput"), phone: val("contactPhoneInput"),
-        whatsapp: val("contactWhatsInput"), website: val("contactSiteInput"),
-        aiStudioWebsite: val("contactAiInput")
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("loginEmail").value.trim() || OWNER_EMAIL;
+    var pw = document.getElementById("loginPw").value;
+    if (!pw){ showLockError("Please type your owner password."); return; }
+    if (!sb){ showLockError("Cloud library could not load. Check internet, or use preview below."); return; }
+    var btn = document.getElementById("loginBtn");
+    btn.disabled = true;
+    sb.auth.signInWithPassword({ email: email, password: pw }).then(function(res){
+      btn.disabled = false;
+      if (res.error){
+        showLockError("Login failed: " + res.error.message +
+          " Check email/password, or use Forgot password below.");
+        document.getElementById("loginPw").value = "";
+        document.getElementById("loginPw").focus();
+        return;
       }
+      if (!isOwner(res.data.user)){
+        sb.auth.signOut().catch(function(){});
+        showLockError("This login is not the owner account. Please log in with " + OWNER_EMAIL + ".");
+        return;
+      }
+      cloudUser = res.data.user;
+      localPreview = false;
+      openAdminPanel();
+      if (!cloudLoaded) loadCloudSettings();
+      else setCloudStatus("☁ Logged in as owner ✓ Edit, then click Save to Cloud.", "ok");
+      toast("Welcome back, owner ✓ Admin opened.");
+    }).catch(function(err){
+      btn.disabled = false;
+      showLockError("Login failed: " + (err && err.message ? err.message : err));
+    });
+  });
+  document.getElementById("forgotPwBtn").addEventListener("click", function(){
+    var email = document.getElementById("loginEmail").value.trim() || OWNER_EMAIL;
+    if (!sb){ showLockError("Cloud library could not load. Check internet and try again."); return; }
+    sb.auth.resetPasswordForEmail(email, { redirectTo: "https://wcg-plum.vercel.app/#admin" })
+      .then(function(res){
+        if (res.error) showLockError("Reset email failed: " + res.error.message);
+        else {
+          showLockError("");
+          toast("Password reset email sent to " + email + " ✓ Open that email and click the link.");
+        }
+      })
+      .catch(function(err){
+        showLockError("Reset email failed: " + (err && err.message ? err.message : err));
+      });
+  });
+  document.getElementById("localPreviewBtn").addEventListener("click", function(){
+    localPreview = true;
+    openAdminPanel();
+    markDirty();
+    toast("Preview opened. Changes here do NOT go live — log in to Save to Cloud.");
+  });
+  document.getElementById("recoveryForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var pw = document.getElementById("recoveryPw").value;
+    var pw2 = document.getElementById("recoveryPw2").value;
+    if (!pw || pw.length < 6){ showLockError("Password must be minimum 6 characters."); return; }
+    if (pw !== pw2){ showLockError("The two passwords do not match. Type the same password twice."); return; }
+    if (!sb){ showLockError("Cloud library could not load. Check internet and try again."); return; }
+    var btn = document.getElementById("recoveryBtn");
+    btn.disabled = true;
+    sb.auth.updateUser({ password: pw }).then(function(res){
+      btn.disabled = false;
+      if (res.error){ showLockError("Password save failed: " + res.error.message); return; }
+      cloudUser = res.data.user;
+      localPreview = false;
+      history.replaceState(null, "", location.pathname + location.search + "#admin");
+      openAdminPanel();
+      toast("New owner password saved ✓ Use it for wcg and GEMZ Ai Studio Admin.");
+    }).catch(function(err){
+      btn.disabled = false;
+      showLockError("Password save failed: " + (err && err.message ? err.message : err));
+    });
+  });
+
+  /* ---------- cloud start: visitors load live words automatically ---------- */
+  function initCloud(){
+    updateCloudUI();
+    if (!window.supabase || !window.supabase.createClient){
+      setCloudStatus("⚠ Cloud library could not load (check internet). Website shows built-in words; Admin preview still works.", "warn");
+      adminFromHash();
+      return;
+    }
+    try { sb = window.supabase.createClient(SB_URL, SB_KEY); }
+    catch (e){
+      setCloudStatus("⚠ Cloud connection failed: " + e.message, "warn");
+      adminFromHash();
+      return;
+    }
+    sb.auth.onAuthStateChange(function(event, session){
+      if (event === "PASSWORD_RECOVERY"){ cloudUser = null; showLock("recovery"); }
+      if (event === "SIGNED_OUT"){ cloudUser = null; updateCloudUI(); }
+      if (session && isOwner(session.user) && event !== "PASSWORD_RECOVERY"){
+        cloudUser = session.user;
+        updateCloudUI();
+      }
+    });
+    sb.auth.getSession().then(function(res){
+      var user = res && res.data && res.data.session && res.data.session.user;
+      if (isOwner(user) && !isRecoveryHash()){
+        cloudUser = user;
+        updateCloudUI();
+        if (location.hash === "#admin"){
+          openAdminPanel();
+          toast("Welcome back, owner ✓ Admin opened.");
+        }
+      }
+    }).catch(function(){});
+    loadCloudSettings();
+    adminFromHash();
+  }
+  initCloud();
+
+  /* backup download of everything set in Admin */
+  document.getElementById("downloadSettings").addEventListener("click", function(){
+    var backup = {
+      deployment: { name: "wcg", githubRepo: "wcg", vercelProject: "wcg",
+                    website: "https://wcg-plum.vercel.app/" },
+      savedWords: collectSettings()
     };
-    var blob = new Blob([JSON.stringify(settings, null, 2)], { type: "application/json" });
+    var blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "wcg-admin-settings.json";
+    a.download = "wcg-admin-backup.json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
   });
 
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closePanel(); closeAdmin(); } });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape"){ closePanel(); closeAdmin(); closeLock(); } });
 })();
 </script>
 </body>

@@ -913,7 +913,6 @@ My World</textarea>
       <button class="login-btn" id="loginBtn" type="submit">Log in to Admin</button>
       <div class="lock-links">
         <button type="button" id="forgotPwBtn">Forgot password? Send reset email</button>
-        <button type="button" id="localPreviewBtn">Preview Admin without login (cannot save to cloud)</button>
       </div>
     </form>
     <form id="recoveryForm" style="display:none">
@@ -1464,7 +1463,6 @@ My World</textarea>
   function markDirty(){
     userEdited = true;
     if (cloudUser) setCloudStatus("✎ Changes not saved yet — click Save to Cloud at the top.", "warn");
-    else if (localPreview) setCloudStatus("👁 Preview only — changes show on this page but do NOT go live. Lock Admin, log in, then Save to Cloud.", "warn");
   }
 
   /* ---------- pages edit: one box set for every menu page ---------- */
@@ -1553,6 +1551,15 @@ My World</textarea>
         if (currentPage === key) renderArticle(key);
         markDirty();
         toast("Image added \u2713 Click Save to Cloud at the top to publish it.");
+        if (cloudUser){
+          uploadPageImages().then(function(){
+            if (currentPage === key) renderArticle(key);
+            toast("Image uploaded to cloud \u2713 Click Save to Cloud at the top to publish it.");
+          }).catch(function(err){
+            toast("Image upload failed: " + (err && err.message ? err.message : err) +
+              " \u2014 click Save to Cloud to try again.");
+          });
+        }
       });
     document.getElementById("page-" + key + "-images-reset")
       .addEventListener("click", function(){
@@ -1654,6 +1661,11 @@ My World</textarea>
   }
   function prepareLogo(file){ return prepareImage(file, 512); }
   function uploadPageImages(){
+    var hasFiles = PAGE_ORDER.some(function(key){
+      return customImages[key].some(function(im){ return !!im.file; });
+    });
+    if (hasFiles && (!sb || !cloudUser))
+      return Promise.reject(new Error("Log in first to upload page images to cloud."));
     var jobs = [];
     PAGE_ORDER.forEach(function(key){
       customImages[key].forEach(function(im, idx){
@@ -1789,7 +1801,7 @@ My World</textarea>
   var SB_KEY = "sb_publishable_ypWNZyPv9Dnw5yT-5aUV8w_71D3Peu9";
   var OWNER_EMAIL = "infogemzlk@gmail.com";
   var SB_TABLE = "gas_site_settings", SB_ROW = 2, SB_BUCKET = "gas-media";
-  var sb = null, cloudUser = null, localPreview = false, cloudLoaded = false;
+  var sb = null, cloudUser = null, cloudLoaded = false;
 
   function isOwner(user){
     return !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL);
@@ -1832,14 +1844,18 @@ My World</textarea>
     var btn = document.getElementById("saveCloudBtn");
     if (!sb){ toast("Cloud library could not load. Check internet and try again."); return; }
     if (!cloudUser){
-      toast("Log in with your owner email first — preview cannot save live.");
+      toast("Log in with your owner email first to Save to Cloud.");
       setCloudStatus("⚠ Not logged in. Lock Admin, open #admin again, and log in with " +
         OWNER_EMAIL + " to Save to Cloud. Your edits stay on this page.", "warn");
       return;
     }
     btn.disabled = true;
     btn.textContent = "Saving to cloud…";
-    uploadLogo().then(function(){
+    uploadLogo().then(uploadPageImages).then(function(){
+      var pending = PAGE_ORDER.some(function(key){
+        return customImages[key].some(function(im){ return !!im.file; });
+      });
+      if (pending) throw new Error("A page image did not upload. Check internet, then Save to Cloud again.");
       var payload = { id: SB_ROW, data: collectSettings(), updated_at: new Date().toISOString() };
       return sb.from(SB_TABLE).upsert(payload, { onConflict: "id" });
     }).then(function(res){
@@ -1847,6 +1863,8 @@ My World</textarea>
       updateCloudUI();
       if (res && res.error) throw res.error;
       cloudLoaded = true;
+      userEdited = false;
+      if (currentPage) renderArticle(currentPage);
       var when = new Date().toLocaleString();
       document.getElementById("cloudSavedAt").textContent = "Saved ✓ " + when;
       setCloudStatus("☁ Saved to cloud ✓ " + when + ". Visitors now see this version — no index.html upload needed.", "ok");
@@ -1909,7 +1927,7 @@ My World</textarea>
     cleanAdminUrl();
   }
   function requestAdmin(){
-    if (cloudUser || localPreview){ openAdminPanel(); return; }
+    if (cloudUser){ openAdminPanel(); return; }
     showLock(isRecoveryHash() ? "recovery" : "login");
     if (sb) sb.auth.getSession().then(function(res){
       var user = res && res.data && res.data.session && res.data.session.user;
@@ -1936,7 +1954,6 @@ My World</textarea>
     });
   });
   document.getElementById("lockBtn").addEventListener("click", function(){
-    localPreview = false;
     cloudUser = null;
     if (sb) sb.auth.signOut().catch(function(){});
     closeAdmin();
@@ -1948,7 +1965,7 @@ My World</textarea>
     var email = document.getElementById("loginEmail").value.trim() || OWNER_EMAIL;
     var pw = document.getElementById("loginPw").value;
     if (!pw){ showLockError("Please type your owner password."); return; }
-    if (!sb){ showLockError("Cloud library could not load. Check internet, or use preview below."); return; }
+    if (!sb){ showLockError("Cloud library could not load. Check internet and try again."); return; }
     var btn = document.getElementById("loginBtn");
     btn.disabled = true;
     sb.auth.signInWithPassword({ email: email, password: pw }).then(function(res){
@@ -1966,8 +1983,7 @@ My World</textarea>
         return;
       }
       cloudUser = res.data.user;
-      localPreview = false;
-      openAdminPanel();
+        openAdminPanel();
       if (!cloudLoaded) loadCloudSettings();
       else setCloudStatus("☁ Logged in as owner ✓ Edit, then click Save to Cloud.", "ok");
       toast("Welcome back, owner ✓ Admin opened.");
@@ -1991,12 +2007,6 @@ My World</textarea>
         showLockError("Reset email failed: " + (err && err.message ? err.message : err));
       });
   });
-  document.getElementById("localPreviewBtn").addEventListener("click", function(){
-    localPreview = true;
-    openAdminPanel();
-    markDirty();
-    toast("Preview opened. Changes here do NOT go live — log in to Save to Cloud.");
-  });
   document.getElementById("recoveryForm").addEventListener("submit", function(e){
     e.preventDefault();
     var pw = document.getElementById("recoveryPw").value;
@@ -2010,8 +2020,7 @@ My World</textarea>
       btn.disabled = false;
       if (res.error){ showLockError("Password save failed: " + res.error.message); return; }
       cloudUser = res.data.user;
-      localPreview = false;
-      history.replaceState(null, "", location.pathname + location.search + "#admin");
+        history.replaceState(null, "", location.pathname + location.search + "#admin");
       openAdminPanel();
       toast("New owner password saved ✓ Use it for wcg and GEMZ Ai Studio Admin.");
     }).catch(function(err){
@@ -2024,7 +2033,7 @@ My World</textarea>
   function initCloud(){
     updateCloudUI();
     if (!window.supabase || !window.supabase.createClient){
-      setCloudStatus("⚠ Cloud library could not load (check internet). Website shows built-in words; Admin preview still works.", "warn");
+      setCloudStatus("⚠ Cloud library could not load (check internet). Website shows built-in words.", "warn");
       adminFromHash();
       return;
     }
